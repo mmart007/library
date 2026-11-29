@@ -36,16 +36,6 @@ button{
     margin: 1rem;
 }
 .cover{
-/*     flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 2rem;
-    background-color: green;
-    text-align: center;
-    color: white; */
-
     flex: 1;
     display: flex;
     flex-direction: column;
