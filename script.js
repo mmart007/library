@@ -1,14 +1,13 @@
 const body = document.querySelector('body');
-const addButton = document.querySelector('#addBook');
+const addButton = document.querySelector('#add-book');
 const modalTitle = document.querySelector('#title');
 const modalAuthor = document.querySelector('#author');
 const modalPages = document.querySelector('#pages');
 const modalIsRead = document.querySelector('#read');
-const newBookForm = document.querySelector('#newBookModal');
+const newBookForm = document.querySelector('#new-book-modal');
 const formContent = document.querySelector('form');
-const submitBtn = document.querySelector('#confirmBtn');
-const cancelBtn = document.querySelector('#cancelBtn');
-
+const submitBtn = document.querySelector('#confirm-btn');
+const cancelBtn = document.querySelector('#cancel-btn');
 
 
 let myBooks = [];
@@ -20,8 +19,15 @@ function Book(title, author, pages, read) {
     this.title=title;
     this.author=author;
     this.pages=pages;
-    this.read= read? 'read':'not read yet';
-    this.info = () => {return `${title} by ${author}, ${pages} pages, ${read}.`}
+    this.read= read;
+}
+
+Book.prototype.info = function () {
+    return `${this.title} by ${this.author}, ${this.pages} pages, ${this.read? 'read':'not read yet'}.`
+  };
+
+Book.prototype.toggleRead = function () {
+  this.read = !this.read;
 }
 
 function addBookToLibrary(bookObj) {
@@ -33,6 +39,7 @@ function addBookToLibrary(bookObj) {
 function displayNewBook(book){
 const newBookContainer = document.createElement('div');
 newBookContainer.className = 'book';
+newBookContainer.id=book.id;
 
 const newBookCover = document.createElement('div');
 newBookCover.className = 'cover';
@@ -58,12 +65,40 @@ newPages.classList.add('pages');
 newPages.textContent = `${book.pages} pages`;
 
 const newIsRead = document.createElement('p');
-newIsRead.classList.add('isRead');
-newIsRead.textContent=book.read; 
+newIsRead.classList.add('is-read');
+newIsRead.textContent=book.read ? 'read':'not read yet'; 
 
 newBookInfo.appendChild(newPages);
 newBookInfo.appendChild(newIsRead);
 newBookContainer.appendChild(newBookInfo);
+
+const btnDiv = document.createElement('div');
+btnDiv.className = 'buttons';
+
+const deleteBtn = document.createElement('button');
+deleteBtn.className='delete';
+deleteBtn.textContent='Delete book';
+deleteBtn.dataset.id=book.id;
+
+deleteBtn.addEventListener('click', () => {
+  newBookContainer.remove();
+  myBooks = myBooks.filter((item) => item.id !== book.id);
+});
+
+const changeReadBtn = document.createElement('button');
+changeReadBtn.className='change-read-status';
+changeReadBtn.textContent='Mark (un-)read'
+changeReadBtn.dataset.id=book.id;
+
+changeReadBtn.addEventListener('click', () => {
+  book.toggleRead();
+  newIsRead.textContent = book.read ? 'read':'not read yet'; 
+})
+
+btnDiv.appendChild(deleteBtn);
+btnDiv.appendChild(changeReadBtn);
+
+newBookContainer.appendChild(btnDiv);
 
 body.appendChild(newBookContainer);
 
@@ -86,6 +121,7 @@ cancelBtn.addEventListener("click", () => {
   formContent.reset();
   newBookForm.close();
 });
+
 
 
 addBookToLibrary(new Book('test tile','fake author', 200, true));
