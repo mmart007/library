@@ -4,7 +4,7 @@
     box-sizing: border-box;
 }
 
-body {
+#bookshelf {
     display: grid;
     gap: 2rem;
     grid-template-columns: repeat(auto-fill, minmax(100px,20vw));
