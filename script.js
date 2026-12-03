@@ -9,8 +9,6 @@ const submitBtn = document.querySelector('#confirm-btn');
 const cancelBtn = document.querySelector('#cancel-btn');
 
 
-let myBooks = [];
-
 class Book {
   constructor(title, author, pages, read) {
     this.id= crypto.randomUUID();
@@ -48,7 +46,7 @@ getBooks(){
 
 }
 
-class displayLibrary {
+class DisplayLibrary {
   constructor (library) {
     this.library = library;
     this.libraryContainer = document.querySelector('#bookshelf');
@@ -66,12 +64,12 @@ class displayLibrary {
   #createBookDiv(book) {
     const newBookContainer = document.createElement('div');
     newBookContainer.className = 'book';
-    newBookContainer.id=book.id;
+    newBookContainer.dataset.id=book.id;
 
     const newBookCover = document.createElement('div');
     newBookCover.className = 'cover';
 
-    const newTitle = document.createElement('h1');
+    const newTitle = document.createElement('h2');
     newTitle.className = 'title';
     newTitle.textContent = book.title
 
@@ -107,8 +105,8 @@ class displayLibrary {
     deleteBtn.dataset.id=book.id;
 
     deleteBtn.addEventListener('click', () => {
-      library.removeBook(book)
-      app.render();
+      this.library.removeBook(book)
+      this.render();
     });
 
     const changeReadBtn = document.createElement('button');
@@ -118,7 +116,7 @@ class displayLibrary {
 
     changeReadBtn.addEventListener('click', () => {
       book.toggleRead();
-      app.render();
+      this.render();
     })
 
     btnDiv.appendChild(deleteBtn);
@@ -130,7 +128,7 @@ class displayLibrary {
 }
 
 const library = new Library();
-const app = new displayLibrary(library);
+const app = new DisplayLibrary(library);
 
 addButton.addEventListener("click", () => {
   newBookForm.showModal();
